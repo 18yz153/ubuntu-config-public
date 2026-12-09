@@ -20,6 +20,16 @@ sudo apt-get install -y \
   im-config \
   snapd
 
+# Install GitHub CLI from the official GitHub-maintained APT repository.
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+  | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg >/dev/null
+sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+  | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
+sudo apt-get update
+sudo apt-get install -y gh
+
 im-config -n fcitx5
 
 if ! command -v snap >/dev/null 2>&1; then
@@ -52,4 +62,5 @@ cat <<'EOF'
 Fcitx 5, Google Chrome, and Visual Studio Code are installed.
 Fcitx 5 is selected for this user. Sign out and back in to activate it.
 VS Code was installed without importing or changing user settings.
+To sign in to GitHub, run: gh auth login --hostname github.com --git-protocol https --web
 EOF

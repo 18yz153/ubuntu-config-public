@@ -1,6 +1,6 @@
 # ubuntu-config-public
 
-Public, reusable setup for Ubuntu desktops. It installs Fcitx 5 for Chinese input, Google Chrome, and Visual Studio Code. It also applies portable GNOME preferences collected from this desktop.
+Public, reusable setup for Ubuntu desktops. It installs Fcitx 5 for Chinese input, Google Chrome, Visual Studio Code, and GitHub CLI (`gh`). It also applies portable GNOME preferences collected from this desktop.
 
 ## Install
 
@@ -17,6 +17,7 @@ The script uses APT and Snap and asks for `sudo` when needed. Sign out and back 
 - Fcitx 5 and the Chinese input add-ons.
 - Google Chrome, installed from Google's official Debian package.
 - Visual Studio Code, installed from the Snap Store. The installer does not copy or create VS Code user settings, extensions, or workspace data; it is a clean installation.
+- GitHub CLI from GitHub's official APT repository. After installation, authenticate interactively with `gh auth login --hostname github.com --git-protocol https --web`; the script never stores an account password or token in this repository.
 - GNOME dock positioned at the bottom, with the collected icon size and sizing behavior.
 - Chrome, Files, and VS Code pinned to the dock when installed.
 - Automatic suspend disabled while on AC power, matching this desktop.
